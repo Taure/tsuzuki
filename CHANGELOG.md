@@ -10,7 +10,7 @@ git cliff -o CHANGELOG.md
 and commit the result as `chore(changelog): regenerate`, the last commit of
 the pull request. CI fails a pull request whose file differs.
 
-## [unreleased]
+## [0.1.0] - 2026-12-23
 
 ### CI
 
@@ -19,10 +19,18 @@ the pull request. CI fails a pull request whose file differs.
 ### Documentation
 
 - Design ADRs and API sketch
+- First-version status, deferred work and ADR details
+- Design ADRs and API sketch (#1)
+
+### Features
+
+- Journal schemas and generated migration
+- Durable gen_statem with recorded effects, leases and durable timers
 
 ### Miscellaneous
 
 - Scaffold tsuzuki
+- Drop the test directory placeholder
 
 ### Testing
 

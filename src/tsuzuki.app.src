@@ -2,8 +2,9 @@
     {description,
         "Durable gen_statem: transitions journalled to Postgres, resumed after a restart"},
     {vsn, git},
-    {registered, []},
-    {applications, [kernel, stdlib]},
+    {registered, [tsuzuki_sup, tsuzuki_registry, tsuzuki_instance_sup, tsuzuki_node]},
+    {mod, {tsuzuki_app, []}},
+    {applications, [kernel, stdlib, crypto, telemetry, kura]},
     {env, []},
     {licenses, ["MIT"]},
     {links, [{"GitHub", "https://github.com/Taure/tsuzuki"}]}
