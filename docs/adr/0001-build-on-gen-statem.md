@@ -86,7 +86,7 @@ with `tsuzuki:send/2` or `tsuzuki:call/2`, and wrap side effects in
 | `hibernate` | Passed through. |
 | `stop`, `stop_and_reply` | Durable and final: the instance is marked `done` (reason `normal`) or `failed` (any other reason) and is never resumed. |
 | A crash (exception) | Not a stop. The instance is resumed from its last commit (ADR 0005). |
-| `change_callback_module`, `push_callback_module`, `pop_callback_module` | Not supported: they would change the module the journal names. Using one crashes the instance with `{tsuzuki, unsupported_action}`. |
+| `change_callback_module`, `push_callback_module`, `pop_callback_module` | Not supported: they would change the module the journal names. Using one crashes the instance with `{tsuzuki, unsupported_action, Action}`. |
 | `code_change/4` | Used for data versions across deployments (ADR 0008). |
 | `format_status/1`, `terminate/3` | Called if exported, as `gen_statem` would. |
 

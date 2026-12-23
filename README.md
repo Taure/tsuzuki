@@ -13,8 +13,8 @@ It is the BEAM's answer to Temporal and Restate for one shape of problem: a
 process that waits for people, payments and deadlines, and must not forget
 where it was.
 
-Status: design. The decisions are in the ADRs listed under Design; the API below
-is what the first version implements.
+Status: first version, not on Hex yet. What it does not do yet is listed under
+Deferred.
 
 ## Why not plain `gen_statem`?
 
@@ -168,6 +168,29 @@ The full table and the reasons are in
 
 tsuzuki's tables are kura migrations shipped in the package. List `tsuzuki`
 in your repo's `migration_apps/0` and `kura_migrator:migrate/1` runs them.
+
+## Deferred
+
+Not in the first version:
+
+- **Passivation.** A waiting instance stays a hibernated process holding its
+  lease. Releasing both while it waits needs a `wake_at` deadline covered by
+  the claim sweep, or a shigoto job ([ADR 0006](docs/adr/0006-durable-timers.md)).
+- **Faster cross-node delivery.** An event for an instance on another node
+  waits for that node's sweep (2 s by default). LISTEN/NOTIFY would cut that;
+  the sweep stays as the backstop.
+- **Cross-node calls.** `call/2,3` works on the node running the instance.
+- **A retry limit.** A transition that keeps crashing is retried every lease
+  TTL; there is no dead-letter state yet.
+- **Retention.** The journal, effect records and consumed inbox rows are kept.
+- **Fork from a step**, a **pluggable store** (SQLite, an in-memory double)
+  and **effects from worker processes**: what gakudan needs to adopt tsuzuki
+  ([ADR 0010](docs/adr/0010-gakudan-adoption.md)).
+- **Stronger tamper evidence.** Copying an inbox row or rolling an instance
+  back together with its sequence number is not detected
+  ([ADR 0009](docs/adr/0009-authenticated-blobs.md)).
+- **Asynchronous start.** `init/1` and resume run inside the instance
+  supervisor's `start_child`, a database round trip each.
 
 ## Design
 

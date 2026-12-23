@@ -34,7 +34,8 @@ transition will commit as, the identity of the event being handled, and
 
 - the inbox row id for an event from `tsuzuki:send/2`;
 - the timer kind, name and deadline for a timeout;
-- the position in the stored queue for an inserted event;
+- `next` for an inserted event, which is always the head of the stored
+  queue when it is handled;
 - `init` or `enter` for those calls;
 - a random value for a call or an `info` message, which are not delivered
   again after a crash (ADR 0001), so their effects must not match a later,
