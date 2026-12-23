@@ -24,3 +24,11 @@ the pull request. CI fails a pull request whose file differs.
 
 - Scaffold tsuzuki
 
+### Testing
+
+- Keep the test directory so CT runs before the first suite
+
+### Build
+
+- Pin rebar3_sbom to a ref that reads {vsn, git}
+
