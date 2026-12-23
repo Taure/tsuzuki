@@ -20,6 +20,7 @@ the pull request. CI fails a pull request whose file differs.
 
 - Design ADRs and API sketch
 - First-version status, deferred work and ADR details
+- Design ADRs and API sketch (#1)
 
 ### Features
 
