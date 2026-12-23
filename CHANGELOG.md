@@ -19,10 +19,17 @@ the pull request. CI fails a pull request whose file differs.
 ### Documentation
 
 - Design ADRs and API sketch
+- First-version status, deferred work and ADR details
+
+### Features
+
+- Journal schemas and generated migration
+- Durable gen_statem with recorded effects, leases and durable timers
 
 ### Miscellaneous
 
 - Scaffold tsuzuki
+- Drop the test directory placeholder
 
 ### Testing
 
