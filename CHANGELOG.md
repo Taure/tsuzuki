@@ -12,6 +12,14 @@ the pull request. CI fails a pull request whose file differs.
 
 ## [unreleased]
 
+### CI
+
+- Run on stacked pull requests
+
+### Documentation
+
+- Design ADRs and API sketch
+
 ### Miscellaneous
 
 - Scaffold tsuzuki
