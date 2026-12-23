@@ -1,0 +1,10 @@
+{application, tsuzuki, [
+    {description,
+        "Durable gen_statem: transitions journalled to Postgres, resumed after a restart"},
+    {vsn, git},
+    {registered, []},
+    {applications, [kernel, stdlib]},
+    {env, []},
+    {licenses, ["MIT"]},
+    {links, [{"GitHub", "https://github.com/Taure/tsuzuki"}]}
+]}.

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:${TSUZUKI_PG_VERSION:-17}
+    ports:
+      - "5559:5432"
+    environment:
+      POSTGRES_DB: tsuzuki_test
+      POSTGRES_PASSWORD: root
+      PGDATA: /var/lib/postgresql/pgdata
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "tsuzuki_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
