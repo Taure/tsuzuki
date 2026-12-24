@@ -10,33 +10,25 @@ git cliff -o CHANGELOG.md
 and commit the result as `chore(changelog): regenerate`, the last commit of
 the pull request. CI fails a pull request whose file differs.
 
-## [0.1.0] - 2026-12-23
+## [unreleased]
 
 ### CI
 
-- Run on stacked pull requests
+- Erlang-ci v2.13.3 (fail-closed ELP gate)
 
-### Documentation
-
-- Design ADRs and API sketch
-- First-version status, deferred work and ADR details
-- Design ADRs and API sketch (#1)
+## [0.2.0] - 2026-12-23
 
 ### Features
 
-- Journal schemas and generated migration
-- Durable gen_statem with recorded effects, leases and durable timers
+- Durable gen_statem MVP (#2)
+
+## [0.1.0] - 2026-12-23
+
+### Documentation
+
+- Design ADRs and API sketch (#1)
 
 ### Miscellaneous
 
 - Scaffold tsuzuki
-- Drop the test directory placeholder
-
-### Testing
-
-- Keep the test directory so CT runs before the first suite
-
-### Build
-
-- Pin rebar3_sbom to a ref that reads {vsn, git}
 
