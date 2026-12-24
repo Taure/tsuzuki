@@ -15,6 +15,7 @@ Nodes never talk to each other; all coordination is through the database.
 -export([start_link/0, sweep/0]).
 -export([init/1, handle_call/3, handle_cast/2, handle_info/2]).
 
+-doc false.
 -spec start_link() -> gen_server:start_ret().
 start_link() ->
     gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
@@ -24,19 +25,23 @@ start_link() ->
 sweep() ->
     gen_server:call(?MODULE, sweep, 30000).
 
+-doc false.
 init([]) ->
     self() ! sweep,
     {ok, #{}}.
 
+-doc false.
 handle_call(sweep, _From, State) ->
     ok = run(),
     {reply, ok, State};
 handle_call(_Msg, _From, State) ->
     {reply, {error, unknown_call}, State}.
 
+-doc false.
 handle_cast(_Msg, State) ->
     {noreply, State}.
 
+-doc false.
 handle_info(sweep, State) ->
     ok = run(),
     _ = erlang:send_after(tsuzuki_config:sweep_ms(), self(), sweep),

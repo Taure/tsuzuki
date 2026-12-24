@@ -13,6 +13,7 @@ least 32 bytes.
 
 -export_type([ref/0]).
 
+-doc "A key reference: `{env, Name}` or `{Module, Function}`.".
 -type ref() :: {env, string() | binary()} | {module(), atom()}.
 
 -define(MIN_BYTES, 32).
@@ -21,6 +22,13 @@ least 32 bytes.
 Resolve a key reference. Errors are `{bad_key, Reason}`, `Reason` one of
 `unset`, `too_short`, `not_binary`, `literal`, `bad_ref` or
 `{unavailable, Class}` when the function raised.
+
+```erlang
+1> tsuzuki_key:resolve(<<"a literal key">>).
+{error,{bad_key,literal}}
+2> tsuzuki_key:resolve({tsuzuki_key, no_such_function}).
+{error,{bad_key,{unavailable,error}}}
+```
 """.
 -spec resolve(term()) -> {ok, binary()} | {error, {bad_key, term()}}.
 resolve({env, Var}) when is_binary(Var); is_list(Var) ->
@@ -51,14 +59,34 @@ check(Key) when is_binary(Key), byte_size(Key) >= ?MIN_BYTES -> {ok, Key};
 check(Key) when is_binary(Key) -> {error, {bad_key, too_short}};
 check(_) -> {error, {bad_key, not_binary}}.
 
--doc "HMAC-SHA256 under `Key` over `Domain` and each of `Parts`, each length-prefixed.".
+-doc """
+HMAC-SHA256 under `Key` over `Domain` and each of `Parts`, each length-prefixed.
+
+```erlang
+1> Key = binary:copy(<<"k">>, 32).
+<<"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk">>
+2> byte_size(tsuzuki_key:mac(Key, <<"domain">>, [<<"a">>, <<"b">>])).
+32
+3> tsuzuki_key:mac(Key, <<"d">>, [<<"ab">>]) =:= tsuzuki_key:mac(Key, <<"d">>, [<<"a">>, <<"b">>]).
+false
+```
+""".
 -spec mac(binary(), binary(), [binary()]) -> binary().
 mac(Key, Domain, Parts) ->
     crypto:mac(hmac, sha256, Key, [prefixed(P) || P <- [Domain | Parts]]).
 
 prefixed(B) -> [<<(byte_size(B)):64>>, B].
 
--doc "Constant-time comparison, false on a length mismatch.".
+-doc """
+Constant-time comparison, false on a length mismatch.
+
+```erlang
+1> tsuzuki_key:equal(<<"abc">>, <<"abc">>).
+true
+2> tsuzuki_key:equal(<<"abc">>, <<"abcd">>).
+false
+```
+""".
 -spec equal(binary(), binary()) -> boolean().
 equal(A, B) when is_binary(A), is_binary(B) ->
     byte_size(A) =:= byte_size(B) andalso crypto:hash_equals(A, B).
