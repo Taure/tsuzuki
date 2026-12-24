@@ -14,7 +14,17 @@ the pull request. CI fails a pull request whose file differs.
 
 ### CI
 
-- Erlang-ci v2.13.3 (fail-closed ELP gate)
+- Erlang-ci v2.15.0, doc examples and strict ex_doc
+
+### Documentation
+
+- Fail the build on missing docs, and document what was missing
+
+## [0.2.1] - 2026-12-24
+
+### CI
+
+- Erlang-ci v2.13.3 (fail-closed ELP gate) (#3)
 
 ## [0.2.0] - 2026-12-23
 

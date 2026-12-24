@@ -107,7 +107,7 @@ What survives what:
 
 ```erlang
 tsuzuki:start(Id, Module, Args) -> {ok, pid()} | ignore | {error, already_started | term()}.
-tsuzuki:send(Id, Event) -> ok | {error, not_found | stopped}.
+tsuzuki:send(Id, Event) -> ok | {error, not_found | stopped | bad_id | term()}.
 tsuzuki:call(Id, Request) -> Reply.
 tsuzuki:call(Id, Request, Timeout) -> Reply.
 tsuzuki:whereis(Id) -> pid() | undefined.

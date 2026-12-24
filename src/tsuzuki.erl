@@ -49,17 +49,26 @@ deployment leaves it to a new one.
 
 -export_type([id/0, status/0]).
 
+-doc "An instance id: a binary of 1 to 255 bytes.".
 -type id() :: binary().
+-doc "`running` until the instance stops; `done` after a `normal` stop, `failed` after any other.".
 -type status() :: running | done | failed.
 
+-doc "As `gen_statem`: `state_functions` or `handle_event_function`, optionally with `state_enter`.".
 -callback callback_mode() -> gen_statem:callback_mode_result().
+-doc "As `gen_statem`. Called once, when the instance is started; its result is committed before its actions run.".
 -callback init(Args :: term()) -> gen_statem:init_result(term(), term()).
+-doc "As `gen_statem`, for `handle_event_function` modules. `state_functions` modules export `StateName/3` instead.".
 -callback handle_event(gen_statem:event_type(), Content :: term(), State :: term(), Data :: term()) ->
     gen_statem:event_handler_result(term(), term()).
+-doc "The version of the state and data this module writes. Defaults to 0.".
 -callback data_vsn() -> non_neg_integer().
+-doc "Convert a snapshot written under the lower version `OldVsn` on resume. Without it such a snapshot is refused.".
 -callback code_change(OldVsn :: non_neg_integer(), State :: term(), Data :: term(), tsuzuki) ->
     {ok, NewState :: term(), NewData :: term()}.
+-doc "As `gen_statem`. Called when the instance process terminates; its return value is ignored.".
 -callback terminate(Reason :: term(), State :: term(), Data :: term()) -> term().
+-doc "As `gen_statem`, given and returning the callback module's own data.".
 -callback format_status(gen_statem:format_status()) -> gen_statem:format_status().
 
 -optional_callbacks([handle_event/4, data_vsn/0, code_change/4, terminate/3, format_status/1]).
