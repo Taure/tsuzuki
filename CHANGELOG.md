@@ -12,9 +12,15 @@ the pull request. CI fails a pull request whose file differs.
 
 ## [unreleased]
 
+### Miscellaneous
+
+- Bump erlang-ci to v2.17.0
+
+## [0.2.3] - 2026-12-24
+
 ### CI
 
-- Erlang-ci v2.15.1, doctest README and guides too
+- Erlang-ci v2.15.1, doctest README and guides too (#6)
 
 ## [0.2.2] - 2026-12-24
 
