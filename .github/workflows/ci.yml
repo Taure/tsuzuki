@@ -1,8 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   # No branch filter: a pull request stacked on another one gets CI too.
   pull_request:
 
@@ -61,10 +59,3 @@ jobs:
             echo "::error file=CHANGELOG.md::CHANGELOG.md is not what git-cliff generates from this branch. Run 'git cliff -o CHANGELOG.md' and commit the result as 'chore(changelog): regenerate', the last commit of the pull request."
             exit 1
           fi
-
-  release:
-    needs: [ci]
-    if: ${{ github.event_name == 'push' }}
-    uses: Taure/erlang-ci/.github/workflows/release.yml@v2.17.0
-    permissions:
-      contents: write
