@@ -12,9 +12,15 @@ the pull request. CI fails a pull request whose file differs.
 
 ## [unreleased]
 
+### CI
+
+- Publish to Hex from release.yml
+
+## [0.2.4] - 2026-12-26
+
 ### Miscellaneous
 
-- Bump erlang-ci to v2.17.0
+- Bump erlang-ci to v2.17.0 (#7)
 
 ## [0.2.3] - 2026-12-24
 
